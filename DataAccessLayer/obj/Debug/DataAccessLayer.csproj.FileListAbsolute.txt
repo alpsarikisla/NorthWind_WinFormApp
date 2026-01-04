@@ -1,0 +1,6 @@
+C:\Users\303\source\repos\NorthWind_WinForms_App\DataAccessLayer\bin\Debug\DataAccessLayer.dll
+C:\Users\303\source\repos\NorthWind_WinForms_App\DataAccessLayer\bin\Debug\DataAccessLayer.pdb
+C:\Users\303\source\repos\NorthWind_WinForms_App\DataAccessLayer\obj\Debug\DataAccessLayer.csproj.AssemblyReference.cache
+C:\Users\303\source\repos\NorthWind_WinForms_App\DataAccessLayer\obj\Debug\DataAccessLayer.csproj.CoreCompileInputs.cache
+C:\Users\303\source\repos\NorthWind_WinForms_App\DataAccessLayer\obj\Debug\DataAccessLayer.dll
+C:\Users\303\source\repos\NorthWind_WinForms_App\DataAccessLayer\obj\Debug\DataAccessLayer.pdb
