@@ -28,7 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.tb_telefon = new System.Windows.Forms.MaskedTextBox();
             this.btn_temizle = new System.Windows.Forms.Button();
             this.btn_ekle = new System.Windows.Forms.Button();
             this.tb_adres = new System.Windows.Forms.TextBox();
@@ -55,15 +57,22 @@
             this.tb_ID = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.tb_telefon = new System.Windows.Forms.MaskedTextBox();
+            this.contextMenuStrip1 = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.TSMI_Duzenle = new System.Windows.Forms.ToolStripMenuItem();
+            this.STMI_Sil = new System.Windows.Forms.ToolStripMenuItem();
+            this.TSMI_UrunGoruntule = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.btn_duzenle = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.contextMenuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
             // groupBox1
             // 
             this.groupBox1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.groupBox1.Controls.Add(this.btn_duzenle);
             this.groupBox1.Controls.Add(this.tb_telefon);
             this.groupBox1.Controls.Add(this.btn_temizle);
             this.groupBox1.Controls.Add(this.btn_ekle);
@@ -97,6 +106,14 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Tedarikçi Bilgileri";
             // 
+            // tb_telefon
+            // 
+            this.tb_telefon.Location = new System.Drawing.Point(26, 230);
+            this.tb_telefon.Mask = "(999) 000-0000";
+            this.tb_telefon.Name = "tb_telefon";
+            this.tb_telefon.Size = new System.Drawing.Size(232, 20);
+            this.tb_telefon.TabIndex = 11;
+            // 
             // btn_temizle
             // 
             this.btn_temizle.Location = new System.Drawing.Point(585, 214);
@@ -111,7 +128,7 @@
             // 
             this.btn_ekle.Location = new System.Drawing.Point(691, 214);
             this.btn_ekle.Name = "btn_ekle";
-            this.btn_ekle.Size = new System.Drawing.Size(100, 23);
+            this.btn_ekle.Size = new System.Drawing.Size(109, 23);
             this.btn_ekle.TabIndex = 10;
             this.btn_ekle.Text = "Tedarikçi Ekle";
             this.btn_ekle.UseVisualStyleBackColor = true;
@@ -314,14 +331,52 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.Size = new System.Drawing.Size(846, 338);
             this.dataGridView1.TabIndex = 1;
+            this.dataGridView1.MouseClick += new System.Windows.Forms.MouseEventHandler(this.dataGridView1_MouseClick);
             // 
-            // tb_telefon
+            // contextMenuStrip1
             // 
-            this.tb_telefon.Location = new System.Drawing.Point(26, 230);
-            this.tb_telefon.Mask = "(999) 000-0000";
-            this.tb_telefon.Name = "tb_telefon";
-            this.tb_telefon.Size = new System.Drawing.Size(232, 20);
-            this.tb_telefon.TabIndex = 11;
+            this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.TSMI_Duzenle,
+            this.STMI_Sil,
+            this.toolStripSeparator1,
+            this.TSMI_UrunGoruntule});
+            this.contextMenuStrip1.Name = "contextMenuStrip1";
+            this.contextMenuStrip1.Size = new System.Drawing.Size(183, 76);
+            // 
+            // TSMI_Duzenle
+            // 
+            this.TSMI_Duzenle.Name = "TSMI_Duzenle";
+            this.TSMI_Duzenle.Size = new System.Drawing.Size(182, 22);
+            this.TSMI_Duzenle.Text = "Düzenle";
+            this.TSMI_Duzenle.Click += new System.EventHandler(this.TSMI_Duzenle_Click);
+            // 
+            // STMI_Sil
+            // 
+            this.STMI_Sil.Name = "STMI_Sil";
+            this.STMI_Sil.Size = new System.Drawing.Size(182, 22);
+            this.STMI_Sil.Text = "Sil";
+            // 
+            // TSMI_UrunGoruntule
+            // 
+            this.TSMI_UrunGoruntule.Name = "TSMI_UrunGoruntule";
+            this.TSMI_UrunGoruntule.Size = new System.Drawing.Size(182, 22);
+            this.TSMI_UrunGoruntule.Text = "Ürünlerini Görüntüle";
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(179, 6);
+            // 
+            // btn_duzenle
+            // 
+            this.btn_duzenle.Location = new System.Drawing.Point(691, 214);
+            this.btn_duzenle.Name = "btn_duzenle";
+            this.btn_duzenle.Size = new System.Drawing.Size(109, 23);
+            this.btn_duzenle.TabIndex = 12;
+            this.btn_duzenle.Text = "Tedarikçi Düzenle";
+            this.btn_duzenle.UseVisualStyleBackColor = true;
+            this.btn_duzenle.Visible = false;
+            this.btn_duzenle.Click += new System.EventHandler(this.btn_duzenle_Click);
             // 
             // TedarikciForm
             // 
@@ -336,6 +391,7 @@
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.contextMenuStrip1.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -370,5 +426,11 @@
         private System.Windows.Forms.Button btn_ekle;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.MaskedTextBox tb_telefon;
+        private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
+        private System.Windows.Forms.ToolStripMenuItem TSMI_Duzenle;
+        private System.Windows.Forms.ToolStripMenuItem STMI_Sil;
+        private System.Windows.Forms.ToolStripMenuItem TSMI_UrunGoruntule;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
+        private System.Windows.Forms.Button btn_duzenle;
     }
 }

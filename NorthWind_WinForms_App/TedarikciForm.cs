@@ -14,9 +14,11 @@ namespace NorthWind_WinForms_App
     public partial class TedarikciForm : Form
     {
         DataModel dm = new DataModel();
+        int secilenID;
         public TedarikciForm()
         {
             InitializeComponent();
+            btn_duzenle.Visible = false;
         }
 
         private void TedarikciForm_Load(object sender, EventArgs e)
@@ -64,6 +66,54 @@ namespace NorthWind_WinForms_App
         private void btn_temizle_Click(object sender, EventArgs e)
         {
             Temizle();
+        }
+
+       
+
+        private void dataGridView1_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Right)
+            {
+                foreach (DataGridViewRow item in dataGridView1.SelectedRows)
+                {
+                    item.Selected = false;
+                }
+                var test = dataGridView1.HitTest(e.X, e.Y);
+                int satirNo = test.RowIndex;
+                if (satirNo != -1)
+                {
+                    contextMenuStrip1.Show(dataGridView1, new Point(e.X, e.Y));
+                    dataGridView1.Rows[satirNo].Selected = true;
+                    secilenID = Convert.ToInt32(dataGridView1.Rows[satirNo].Cells[0].Value);
+                }
+
+            }
+        }
+        private void TSMI_Duzenle_Click(object sender, EventArgs e)
+        {
+            if (secilenID != 0)
+            {
+                Supplier s = dm.TedarikciGetir(secilenID);
+                tb_ID.Text = s.SupplierID.ToString();
+                tb_isim.Text= s.CompanyName;
+                tb_yetkili.Text = s.ContactName;
+                tb_unvan.Text = s.ContactTitle;
+                tb_telefon.Text = s.Phone;
+                tb_Ulke.Text = s.Country;
+                tb_bolge.Text = s.Region;
+                tb_websitesi.Text = s.HomePage;
+                tb_fax.Text = s.Fax;
+                tb_adres.Text = s.Address;
+                tb_sehir.Text = s.City;
+
+                btn_ekle.Visible = false;
+                btn_duzenle.Visible = true;
+            }
+        }
+
+        private void btn_duzenle_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
